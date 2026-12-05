@@ -2,23 +2,23 @@
 {
 	private static void Main(string[] nums)
 	{
-		List<int> IDs = new List<int>();
+		List<int> IDs = new List<int>();				// create List to hold array of IDs
 
-		List<UniqueID> idList = new List<UniqueID>();
+		List<UniqueID> idList = new List<UniqueID>();	// create List to hold objects of UniqueIDs
 		idList.Add(new UniqueID(0, 0));                 // Create a baseline entry so we can compare others to it
 
-		foreach (string i in nums)
+		foreach (string i in nums)						// for every argument from CLI 
 		{
-			if (int.TryParse(i, out int newID))
+			if (int.TryParse(i, out int newID))			// try convert to Int
 			{
-				IDs.Add(newID);	
+				IDs.Add(newID);							// and then add to IDs List
 			}
 		}
 
-		if (IDs.Count < 3)
+		if (IDs.Count < 3)								// If the IDs List is smaller than 3
 		{
-			Console.WriteLine("Please enter 3 or more arguments when running (e.g 23 12 34 12)");
-			return;
+			Console.WriteLine("Please enter 3 or more arguments when running (e.g 23 12 34 12)"); // send error message 
+			return;																				  // and return
 		}
 		for (int i = 0; i < IDs.Count; i++)			// loop through the array of IDs
 		{ 
