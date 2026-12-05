@@ -1,13 +1,26 @@
 ﻿internal class Program
 {
-	private static void Main()
+	private static void Main(string[] nums)
 	{
-		int[] IDs = { 57, 57, 55, 57, 76, 78, 57, 45, 43, 78, 43, 76, 43, 78, 57, 45, 57, 76, 43, 43, 76 };
+		List<int> IDs = new List<int>();
 
 		List<UniqueID> idList = new List<UniqueID>();
 		idList.Add(new UniqueID(0, 0));                 // Create a baseline entry so we can compare others to it
 
-		for (int i = 0; i < IDs.Length; i++)			// loop through the array of IDs
+		foreach (string i in nums)
+		{
+			if (int.TryParse(i, out int newID))
+			{
+				IDs.Add(newID);	
+			}
+		}
+
+		if (IDs.Count <= 0 )
+		{
+			Console.WriteLine("Please enter arguments when running (e.g 23 12 34 31 22 12)");
+			return;
+		}
+		for (int i = 0; i < IDs.Count; i++)			// loop through the array of IDs
 		{ 
 			int count = 0;								// create var to keep count of no. of entries of the current number
 			bool idExists = false;						// bool var for exiting the current loop early if the number has already been counted
