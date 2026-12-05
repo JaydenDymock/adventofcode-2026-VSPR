@@ -31,35 +31,36 @@
 			idList.Add(new UniqueID(IDs[i], count));	// add a new entry into the idList with the current number and count
 		}
 
-		int id1 = 0, id2 = 0, id3 = 0;
+		int id1 = 0, id2 = 0, id3 = 0;					// initialize top three ids as ints 
 
-		for (int i = 0; i < idList.Count; i++)
+		for (int i = 0; i < idList.Count; i++)			// loop through list of the IDs
 		{
-			if (idList[i].total > idList[id1].total)
+			if (idList[i].total > idList[id1].total)	// if the current loops ID is greater than the current highest ID
 			{
-				id3 = id2;
-				id2 = id1;
-				id1 = i;
+				id3 = id2;								// move all ID vars back one
+				id2 = id1;								// so we have space to place the new highest ID
+				id1 = i;								// and set id1 as the current loops i value
 			}
-			else if(idList[i].total > idList[id2].total)
+			else if(idList[i].total > idList[id2].total)// else we check to see if the current loops ID is greater than id2
 			{
 				id3 = id2;
 				id2 = i;
 			}
-			else if (idList[i].total > idList[id3].total) 
+			else if (idList[i].total > idList[id3].total)// else we check id3
 			{
 				id3 = i;
 			}
 		}
 
+		// Print all the results to screen
 		Console.WriteLine($"1st Most Common: {idList[id1].ID} shown {idList[id1].total} times\n" +
-						  $"2nd Most Common: {idList[id2].ID} shown {idList[id2].total} times\n" +
+						  $"2nd Most Common: {idList[id2].ID} shown {idList[id2].total} times\n" +						
 						  $"3rd Most Common: {idList[id3].ID} shown {idList[id3].total} times\n" +
 						  $"Sum of Multiplying These Together: {(idList[id1].ID * idList[id2].ID * idList[id3].ID)}");
 	}
 }
 
-public class UniqueID(int id, int count){
+public class UniqueID(int id, int count){	// class for storing IDs and Totals
 	public int ID = id;
 	public int total = count;
 }
