@@ -15,9 +15,9 @@
 			}
 		}
 
-		if (IDs.Count <= 0 )
+		if (IDs.Count < 3)
 		{
-			Console.WriteLine("Please enter arguments when running (e.g 23 12 34 31 22 12)");
+			Console.WriteLine("Please enter 3 or more arguments when running (e.g 23 12 34 12)");
 			return;
 		}
 		for (int i = 0; i < IDs.Count; i++)			// loop through the array of IDs
